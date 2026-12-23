@@ -1,0 +1,35 @@
+# --- Python / environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- editor / agent folders
+.vscode/
+.idea/
+.agents/
+.claude/
+.DS_Store
+Thumbs.db
+
+# --- supplied assessment data (belongs to the lab; reviewers already have it)
+data/
+Applied_AI_Student_Pack/
+
+# --- runtime state (rebuilt by the app; contains client-private outputs)
+artifacts/cache/
+artifacts/uploads/
+artifacts/registry.pkl
+
+# --- large / regenerable artifacts (shared via the Drive ZIP instead; GitHub limit is 100 MB per file)
+artifacts/dense_emb.npy
+artifacts/passages.jsonl
+artifacts/reranker/config_A/
+artifacts/reranker/config_B/
+artifacts/meeting_model/
+
+# --- packaged outputs
+*.zip
