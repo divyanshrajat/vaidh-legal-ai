@@ -1,0 +1,49 @@
+{
+  "preferred": "config_A",
+  "chosen": {
+    "config_A": {
+      "lr": 1e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.4128,
+      "final_epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2251
+        }
+      ],
+      "final_validation": {
+        "mrr@5": 1.0,
+        "per_question": {
+          "V01": 1.0,
+          "V02": 1.0,
+          "V03": 1.0
+        },
+        "mean_margin_min_pos_minus_max_neg": 4.412800312042236
+      }
+    },
+    "config_B": {
+      "lr": 1e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 3.5546,
+      "final_epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0574
+        }
+      ],
+      "final_validation": {
+        "mrr@5": 1.0,
+        "per_question": {
+          "V01": 1.0,
+          "V02": 1.0,
+          "V03": 1.0
+        },
+        "mean_margin_min_pos_minus_max_neg": 3.554576873779297
+      }
+    }
+  },
+  "frozen_before_public_evaluation": true,
+  "frozen_at": "2026-12-23 15:22:43"
+}

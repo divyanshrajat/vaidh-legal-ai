@@ -1,0 +1,374 @@
+{
+  "base_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "objective": "pointwise binary cross-entropy",
+  "seed": 7,
+  "train_rows": {
+    "config_A": 54,
+    "config_B": 32
+  },
+  "validation_rows": 9,
+  "validation_questions": [
+    "V01",
+    "V02",
+    "V03"
+  ],
+  "grid": [
+    [
+      1e-05,
+      1
+    ],
+    [
+      1e-05,
+      2
+    ],
+    [
+      1e-05,
+      3
+    ],
+    [
+      3e-05,
+      1
+    ],
+    [
+      3e-05,
+      2
+    ],
+    [
+      3e-05,
+      3
+    ]
+  ],
+  "runs": [
+    {
+      "config": "config_A",
+      "lr": 1e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.4128,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2251
+        }
+      ],
+      "seconds": 15.4
+    },
+    {
+      "config": "config_A",
+      "lr": 1e-05,
+      "epochs": 2,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.2681,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2251
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.1404
+        }
+      ],
+      "seconds": 31.8
+    },
+    {
+      "config": "config_A",
+      "lr": 1e-05,
+      "epochs": 3,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.188,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2251
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.1404
+        },
+        {
+          "epoch": 3,
+          "train_bce": 0.1288
+        }
+      ],
+      "seconds": 44.7
+    },
+    {
+      "config": "config_A",
+      "lr": 3e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.1977,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2384
+        }
+      ],
+      "seconds": 17.1
+    },
+    {
+      "config": "config_A",
+      "lr": 3e-05,
+      "epochs": 2,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.0901,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2384
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.1236
+        }
+      ],
+      "seconds": 29.3
+    },
+    {
+      "config": "config_A",
+      "lr": 3e-05,
+      "epochs": 3,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.3431,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2384
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.1236
+        },
+        {
+          "epoch": 3,
+          "train_bce": 0.0948
+        }
+      ],
+      "seconds": 44.8
+    },
+    {
+      "config": "config_B",
+      "lr": 1e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 3.5546,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0574
+        }
+      ],
+      "seconds": 10.6
+    },
+    {
+      "config": "config_B",
+      "lr": 1e-05,
+      "epochs": 2,
+      "val_mrr@5": 1.0,
+      "val_margin": 3.2254,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0574
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.0713
+        }
+      ],
+      "seconds": 18.2
+    },
+    {
+      "config": "config_B",
+      "lr": 1e-05,
+      "epochs": 3,
+      "val_mrr@5": 1.0,
+      "val_margin": 3.0032,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0574
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.0713
+        },
+        {
+          "epoch": 3,
+          "train_bce": 0.0044
+        }
+      ],
+      "seconds": 27.9
+    },
+    {
+      "config": "config_B",
+      "lr": 3e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 2.8653,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0194
+        }
+      ],
+      "seconds": 10.3
+    },
+    {
+      "config": "config_B",
+      "lr": 3e-05,
+      "epochs": 2,
+      "val_mrr@5": 1.0,
+      "val_margin": 2.1181,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0194
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.0018
+        }
+      ],
+      "seconds": 18.9
+    },
+    {
+      "config": "config_B",
+      "lr": 3e-05,
+      "epochs": 3,
+      "val_mrr@5": 1.0,
+      "val_margin": 2.153,
+      "val_per_question": {
+        "V01": 1.0,
+        "V02": 1.0,
+        "V03": 1.0
+      },
+      "epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0194
+        },
+        {
+          "epoch": 2,
+          "train_bce": 0.0018
+        },
+        {
+          "epoch": 3,
+          "train_bce": 0.029
+        }
+      ],
+      "seconds": 27.5
+    }
+  ],
+  "zero_shot_validation": {
+    "mrr@5": 1.0,
+    "per_question": {
+      "V01": 1.0,
+      "V02": 1.0,
+      "V03": 1.0
+    },
+    "mean_margin_min_pos_minus_max_neg": 3.945352792739868
+  },
+  "chosen_settings": {
+    "config_A": {
+      "lr": 1e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 4.4128,
+      "final_epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.2251
+        }
+      ],
+      "final_validation": {
+        "mrr@5": 1.0,
+        "per_question": {
+          "V01": 1.0,
+          "V02": 1.0,
+          "V03": 1.0
+        },
+        "mean_margin_min_pos_minus_max_neg": 4.412800312042236
+      }
+    },
+    "config_B": {
+      "lr": 1e-05,
+      "epochs": 1,
+      "val_mrr@5": 1.0,
+      "val_margin": 3.5546,
+      "final_epoch_log": [
+        {
+          "epoch": 1,
+          "train_bce": 0.0574
+        }
+      ],
+      "final_validation": {
+        "mrr@5": 1.0,
+        "per_question": {
+          "V01": 1.0,
+          "V02": 1.0,
+          "V03": 1.0
+        },
+        "mean_margin_min_pos_minus_max_neg": 3.554576873779297
+      }
+    }
+  },
+  "preferred": "config_A",
+  "preferred_reason": "highest validation MRR@5 (tie-break: validation margin)"
+}
