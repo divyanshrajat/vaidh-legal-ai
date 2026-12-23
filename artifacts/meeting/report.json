@@ -1,0 +1,256 @@
+{
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "labels_in_order": [
+    "OTHER",
+    "FACT",
+    "LEGAL_REFERENCE",
+    "LEGAL_INTERPRETATION",
+    "DOCUMENT_STATUS",
+    "ACTION_ITEM",
+    "DECISION",
+    "RECOMMENDATION",
+    "OPEN_QUESTION",
+    "RISK",
+    "SCHEDULED_EVENT",
+    "DEADLINE"
+  ],
+  "context_rule": "speaker+span | 2 spans before || 2 spans after",
+  "selection": "epoch chosen by best dev macro-F1 (epoch 4, dev macro-F1 0.7891)",
+  "hyperparameters": {
+    "epochs": 5,
+    "lr": 5e-05,
+    "batch": 16,
+    "seed": 13
+  },
+  "initial": {
+    "macro_f1": 0.0311,
+    "accuracy": 0.0534,
+    "n_spans": 337,
+    "per_class": {
+      "OTHER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 34,
+        "tp": 0,
+        "fp": 0,
+        "fn": 34
+      },
+      "FACT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 41,
+        "tp": 0,
+        "fp": 1,
+        "fn": 41
+      },
+      "LEGAL_REFERENCE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16,
+        "tp": 0,
+        "fp": 0,
+        "fn": 16
+      },
+      "LEGAL_INTERPRETATION": {
+        "precision": 0.046,
+        "recall": 0.3077,
+        "f1": 0.08,
+        "support": 13,
+        "tp": 4,
+        "fp": 83,
+        "fn": 9
+      },
+      "DOCUMENT_STATUS": {
+        "precision": 0.0238,
+        "recall": 0.125,
+        "f1": 0.04,
+        "support": 16,
+        "tp": 2,
+        "fp": 82,
+        "fn": 14
+      },
+      "ACTION_ITEM": {
+        "precision": 0.2143,
+        "recall": 0.0517,
+        "f1": 0.0833,
+        "support": 58,
+        "tp": 3,
+        "fp": 11,
+        "fn": 55
+      },
+      "DECISION": {
+        "precision": 0.125,
+        "recall": 0.0541,
+        "f1": 0.0755,
+        "support": 37,
+        "tp": 2,
+        "fp": 14,
+        "fn": 35
+      },
+      "RECOMMENDATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 45,
+        "tp": 0,
+        "fp": 0,
+        "fn": 45
+      },
+      "OPEN_QUESTION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 24,
+        "tp": 0,
+        "fp": 0,
+        "fn": 24
+      },
+      "RISK": {
+        "precision": 0.0519,
+        "recall": 0.5,
+        "f1": 0.094,
+        "support": 14,
+        "tp": 7,
+        "fp": 128,
+        "fn": 7
+      },
+      "SCHEDULED_EVENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16,
+        "tp": 0,
+        "fp": 0,
+        "fn": 16
+      },
+      "DEADLINE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 23,
+        "tp": 0,
+        "fp": 0,
+        "fn": 23
+      }
+    }
+  },
+  "finetuned": {
+    "macro_f1": 0.8318,
+    "accuracy": 0.8101,
+    "n_spans": 337,
+    "per_class": {
+      "OTHER": {
+        "precision": 0.6429,
+        "recall": 0.7941,
+        "f1": 0.7105,
+        "support": 34,
+        "tp": 27,
+        "fp": 15,
+        "fn": 7
+      },
+      "FACT": {
+        "precision": 0.6667,
+        "recall": 0.4878,
+        "f1": 0.5634,
+        "support": 41,
+        "tp": 20,
+        "fp": 10,
+        "fn": 21
+      },
+      "LEGAL_REFERENCE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "LEGAL_INTERPRETATION": {
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "support": 13,
+        "tp": 13,
+        "fp": 1,
+        "fn": 0
+      },
+      "DOCUMENT_STATUS": {
+        "precision": 0.5,
+        "recall": 0.625,
+        "f1": 0.5556,
+        "support": 16,
+        "tp": 10,
+        "fp": 10,
+        "fn": 6
+      },
+      "ACTION_ITEM": {
+        "precision": 0.9138,
+        "recall": 0.9138,
+        "f1": 0.9138,
+        "support": 58,
+        "tp": 53,
+        "fp": 5,
+        "fn": 5
+      },
+      "DECISION": {
+        "precision": 0.6875,
+        "recall": 0.5946,
+        "f1": 0.6377,
+        "support": 37,
+        "tp": 22,
+        "fp": 10,
+        "fn": 15
+      },
+      "RECOMMENDATION": {
+        "precision": 0.8636,
+        "recall": 0.8444,
+        "f1": 0.8539,
+        "support": 45,
+        "tp": 38,
+        "fp": 6,
+        "fn": 7
+      },
+      "OPEN_QUESTION": {
+        "precision": 0.9565,
+        "recall": 0.9167,
+        "f1": 0.9362,
+        "support": 24,
+        "tp": 22,
+        "fp": 1,
+        "fn": 2
+      },
+      "RISK": {
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963,
+        "support": 14,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1
+      },
+      "SCHEDULED_EVENT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "DEADLINE": {
+        "precision": 0.7931,
+        "recall": 1.0,
+        "f1": 0.8846,
+        "support": 23,
+        "tp": 23,
+        "fp": 6,
+        "fn": 0
+      }
+    }
+  },
+  "initial_explained": "Pretrained encoder with a randomly initialised 12-label linear head (seed fixed); no training."
+}
