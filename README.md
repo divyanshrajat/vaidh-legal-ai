@@ -14,6 +14,8 @@ Every extracted value, answer sentence, minute item and claim decision opens its
 
 The technical report is in `REPORT.md` (at most 2 pages).
 
+**Trained models + dense index (too large for GitHub):** [Vaidh_Divyansh_Rajat_code.zip on Google Drive](https://drive.google.com/file/d/1GS8MLDFhWo6Q70jVuSlwGfewm5HwmWYc/view?usp=sharing) (258 MB). It is this repository plus `artifacts/` with the frozen rerankers (config_A, config_B), the fine-tuned meeting model, `dense_emb.npy`, `passages.jsonl` and `registry.pkl`. Download it, or copy its `artifacts/` folder into this repository, then run `streamlit run app.py`.
+
 ---
 
 ## 1. Install
