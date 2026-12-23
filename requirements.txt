@@ -1,0 +1,13 @@
+torch>=2.2
+transformers>=4.44
+sentence-transformers>=3.0
+numpy
+scipy
+scikit-learn
+pandas
+pymupdf>=1.24
+pytesseract
+Pillow
+streamlit>=1.35
+psutil
+networkx
