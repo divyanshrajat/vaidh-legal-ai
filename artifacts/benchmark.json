@@ -1,0 +1,53 @@
+{
+  "setup": "x86_64, 2 CPU cores, 7.8 GiB RAM, Python 3.13.18; 12249 passages (244 records, 1,000,000 words); 5 repeats of the 10 public questions; no result cache (every request recomputed). RAM = resident-set-size growth of this process.",
+  "before": {
+    "mode": "loop",
+    "build_s": 1.42,
+    "index_ram_mib": 102.7,
+    "peak_rss_mib": 226.1,
+    "query_ms_mean": 31.08,
+    "query_ms_median": 30.19,
+    "requests": 50
+  },
+  "after": {
+    "mode": "matrix",
+    "build_s": 1.83,
+    "index_ram_mib": 92.2,
+    "peak_rss_mib": 252.4,
+    "query_ms_mean": 0.69,
+    "query_ms_median": 0.63,
+    "requests": 50
+  },
+  "top20_identical_all_queries": true,
+  "table": [
+    {
+      "step": "BM25 query (before: loop)",
+      "query ms mean": 31.08,
+      "query ms median": 30.19,
+      "index RAM MiB": 102.7,
+      "build s": 1.42,
+      "requests": 50,
+      "top-20 identical": "-"
+    },
+    {
+      "step": "BM25 query (after: sparse matrix)",
+      "query ms mean": 0.69,
+      "query ms median": 0.63,
+      "index RAM MiB": 92.2,
+      "build s": 1.83,
+      "requests": 50,
+      "top-20 identical": true
+    },
+    {
+      "step": "Hybrid search, full corpus, 10 public cases x 3",
+      "query ms mean": 22.8,
+      "query ms median": 22.4,
+      "index RAM MiB": "-",
+      "build s": "-",
+      "requests": 30,
+      "top-20 identical": "-"
+    }
+  ],
+  "conclusion": "Kept the matrix version: 45x faster per query with identical top-20 results for all ten questions. Cost: index build time and RAM change as shown (one-off at start-up).",
+  "growth": "If the corpus grew 10-100x, dense encoding of new passages (about 2-3 s per 64 passages on this CPU) and the brute-force dense dot product would slow first; BM25 matrix queries stay fast. A GPU would speed up embedding and reranking (transformer forward passes) but not BM25 or PDF/OCR I/O; an approximate-nearest-neighbour index (e.g. FAISS) would be the next change for dense search."
+}

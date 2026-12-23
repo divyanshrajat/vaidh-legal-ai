@@ -1,0 +1,108 @@
+{
+  "ocr": [
+    {
+      "document_id": "controlled-ocr-en",
+      "page": 1,
+      "method": "ocr",
+      "reference_chars": 319,
+      "cer_exact": 0.0157,
+      "cer_whitespace_normalised": 0.0,
+      "edit_distance_normalised": 0,
+      "digit_fixes_applied": [],
+      "negations_ref_vs_ocr": [
+        3,
+        3
+      ],
+      "amounts_ref": [
+        "INR 480,000",
+        "INR 80,000"
+      ],
+      "amounts_ocr": [
+        "INR 480,000",
+        "INR 80,000"
+      ],
+      "ocr_text": "SYNTHETIC OCR EXERCISE\n\nThis is a controlled assessment page, not a court record.\n\nInvoice reference: OCR-2026-004. Total invoice amount: INR 480,000.\n\nThe amount received was INR 80,000. The invoice has NOT been fully paid.\n\nThe payment date is not recorded. Preserve the negation and the amounts when cleaning this\npage.\n"
+    },
+    {
+      "document_id": "controlled-ocr-hi",
+      "page": 1,
+      "method": "ocr",
+      "reference_chars": 308,
+      "cer_exact": 0.0227,
+      "cer_whitespace_normalised": 0.013,
+      "edit_distance_normalised": 4,
+      "digit_fixes_applied": [],
+      "negations_ref_vs_ocr": [
+        5,
+        5
+      ],
+      "amounts_ref": [
+        "4,80,000 रुपये",
+        "80,000 रुपये"
+      ],
+      "amounts_ocr": [
+        "4,80,000 रुपये",
+        "80,000 रुपये"
+      ],
+      "ocr_text": "कृत्रिम ओसीआर अभ्यास\n\nयह केवल मूल्यांकन के लिए बनाया गया पृष्ठ है। यह किसी अदालत का दस्तावेज नहीं है।\nचालान संख्या: 000२-2026-004। कुल चालान राशि: 4,80,000 रुपये।\n\nप्राप्त राशि 80,000 रुपये है। चालान का पूरा भुगतान नहीं हुआ है।\n\nभुगतान की तारीख दर्ज नहीं है। पाठ साफ करते समय राशि और नहीं शब्द को सुरक्षित रखें।\n"
+    }
+  ],
+  "ner": {
+    "sample_size_entities": 46,
+    "documents": 6,
+    "match_rule": "exact character span AND label",
+    "tp": 45,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9783,
+    "f1": 0.989,
+    "per_document": [
+      {
+        "file": "data/matters/matter-a/petition.pdf",
+        "gold": 12,
+        "predicted": 12,
+        "correct": 12
+      },
+      {
+        "file": "data/matters/matter-a/response_v1.pdf",
+        "gold": 10,
+        "predicted": 10,
+        "correct": 10
+      },
+      {
+        "file": "data/matters/matter-b/private_note.pdf",
+        "gold": 10,
+        "predicted": 10,
+        "correct": 10
+      },
+      {
+        "file": "data/matters/matter-b/response.pdf",
+        "gold": 8,
+        "predicted": 8,
+        "correct": 8
+      },
+      {
+        "file": "data/raw_pdfs/controlled_ocr_en_scan.pdf",
+        "gold": 3,
+        "predicted": 3,
+        "correct": 3
+      },
+      {
+        "file": "data/raw_pdfs/controlled_ocr_hi_scan.pdf",
+        "gold": 3,
+        "predicted": 2,
+        "correct": 2
+      }
+    ],
+    "errors": [
+      {
+        "file": "data/raw_pdfs/controlled_ocr_hi_scan.pdf",
+        "type": "missed (text not in extraction)",
+        "label": "REFERENCE_ID",
+        "text": "OCR-2026-004"
+      }
+    ]
+  },
+  "normalisation": "cer_exact compares raw strings; cer_whitespace_normalised applies NFC and collapses whitespace on BOTH sides."
+}

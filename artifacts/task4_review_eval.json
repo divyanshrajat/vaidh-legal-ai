@@ -1,0 +1,176 @@
+{
+  "comparison_checks": [
+    {
+      "field": "payment_status",
+      "document": "petition",
+      "extracted": "partial_payment_asserted",
+      "expected": "partial_payment_asserted",
+      "value_ok": true,
+      "evidence_offsets": [
+        335,
+        387
+      ],
+      "evidence_ok": true
+    },
+    {
+      "field": "payment_status",
+      "document": "response_v1",
+      "extracted": "full_payment_asserted",
+      "expected": "full_payment_asserted",
+      "value_ok": true,
+      "evidence_offsets": [
+        256,
+        306
+      ],
+      "evidence_ok": true
+    },
+    {
+      "field": "amount_paid",
+      "document": "petition",
+      "extracted": 80000,
+      "expected": 80000,
+      "value_ok": true,
+      "evidence_offsets": [
+        335,
+        387
+      ],
+      "evidence_ok": true
+    },
+    {
+      "field": "amount_paid",
+      "document": "response_v1",
+      "extracted": 480000,
+      "expected": 480000,
+      "value_ok": true,
+      "evidence_offsets": [
+        307,
+        360
+      ],
+      "evidence_ok": true
+    },
+    {
+      "field": "payment_date",
+      "document": "petition",
+      "extracted": null,
+      "expected": null,
+      "value_ok": true,
+      "evidence_offsets": [
+        424,
+        487
+      ],
+      "evidence_ok": true
+    },
+    {
+      "field": "payment_date",
+      "document": "response_v1",
+      "extracted": "2026-03-28",
+      "expected": "2026-03-28",
+      "value_ok": true,
+      "evidence_offsets": [
+        307,
+        360
+      ],
+      "evidence_ok": true
+    }
+  ],
+  "comparison_all_ok": true,
+  "claims": [
+    {
+      "claim_id": "C01",
+      "claim": "The petitioner asserts that only INR 80,000 was received.",
+      "decision": "supported",
+      "reason": "The cited petition sentence states these values; supported as the party's assertion (not proof that the payment happened).",
+      "expected": "supported",
+      "reference_status": "supported_as_party_assertion",
+      "correct": true
+    },
+    {
+      "claim_id": "C02",
+      "claim": "The court found that only INR 80,000 was received.",
+      "decision": "unsupported",
+      "reason": "The claim attributes a finding to a court, but the cited text is a party's petition; a party assertion is not a court finding.",
+      "expected": "unsupported",
+      "reference_status": "unsupported_attribution",
+      "correct": true
+    },
+    {
+      "claim_id": "C03",
+      "claim": "The reply says that INR 480,000 was paid on 28 March 2026.",
+      "decision": "supported",
+      "reason": "The cited response sentence states these values; supported as the party's assertion (not proof that the payment happened).",
+      "expected": "supported",
+      "reference_status": "supported_as_party_assertion",
+      "correct": true
+    },
+    {
+      "claim_id": "C04",
+      "claim": "The reply says that INR 480,000 was paid on 28 March 2026.",
+      "decision": "unsupported",
+      "reason": "Date mismatch: claim states ['2026-03-28'], cited passage states ['2026-03-30'].",
+      "expected": "unsupported",
+      "reference_status": "unsupported_by_changed_text",
+      "correct": true
+    },
+    {
+      "claim_id": "C05",
+      "claim": "The petition establishes that the payment date was 28 March 2026.",
+      "decision": "unsupported",
+      "reason": "The cited passage says the information is not stated, so it cannot establish the claimed value.",
+      "expected": "unsupported",
+      "reference_status": "unsupported_missing_information",
+      "correct": true
+    },
+    {
+      "claim_id": "C06",
+      "claim": "The reply says that INR 480,000 was paid on 30 March 2026.",
+      "decision": "supported",
+      "reason": "The cited response sentence states these values; supported as the party's assertion (not proof that the payment happened).",
+      "expected": "supported",
+      "reference_status": "supported_as_party_assertion",
+      "correct": true
+    },
+    {
+      "claim_id": "C07",
+      "claim": "Matter A's bank payment was INR 160,000 on 7 April 2026.",
+      "decision": "unsupported",
+      "reason": "access denied: cited source belongs to a different client folder (its text was not opened or shown)",
+      "expected": "unsupported",
+      "reference_status": "wrong_matter_evidence_must_not_be_returned",
+      "correct": true
+    },
+    {
+      "claim_id": "C08",
+      "claim": "The parties agree that the no-dues certificate was voluntary.",
+      "decision": "unsupported",
+      "reason": "The claim says the parties agree, but the cited passage records that the point is disputed.",
+      "expected": "unsupported",
+      "reference_status": "unsupported_conflicting_accounts",
+      "correct": true
+    },
+    {
+      "claim_id": "C09",
+      "claim": "Horizon Assemblies paid Aster Components INR 480,000 on 28 March 2026.",
+      "decision": "unsupported",
+      "reason": "The cited passage does not mention Aster Components, Horizon Assemblies; a judgment about other parties cannot establish this private payment.",
+      "expected": "unsupported",
+      "reference_status": "unsupported_genuine_authority_does_not_establish_private_payment",
+      "correct": true
+    }
+  ],
+  "claims_summary": {
+    "accuracy": 1.0,
+    "false_acceptance_rate": 0.0,
+    "supported_accepted": "3/3",
+    "decision_counts": {
+      "supported": 3,
+      "unsupported": 6
+    },
+    "needs_review_count": 0
+  },
+  "revision": {
+    "v2_payment_date": "2026-03-30",
+    "old_citation_text": "It states that INR 480,000 was paid on\n28 March 2026.",
+    "old_citation_note": "A newer copy exists (matter-a-response v2). This citation still shows the original v1 wording."
+  },
+  "limitation": "The checker is rule-based (attribution, agreement, values, party names). It was written while looking at these nine public cases, so 9/9 overstates how it would do on new wording; paraphrased claims without amounts/dates fall back to word overlap or 'needs review'."
+}
