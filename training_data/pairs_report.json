@@ -1,0 +1,47 @@
+{
+  "rows_total": 63,
+  "questions_total": 14,
+  "train_rows": 54,
+  "train_questions": 11,
+  "train_families": [
+    "family-24c10e53ca5af7af",
+    "family-3fb66a970bd0bedb",
+    "family-4f8ab34353377c78",
+    "family-5051b78ed81fd246",
+    "family-76883bf2854a2208",
+    "family-7924c3e82fdc2b42",
+    "family-8d7e404719b57e7b",
+    "family-c05fc5abaaa2c70a",
+    "family-c571e9f6cbbf53eb",
+    "family-c61c9a2c08d2f9fe"
+  ],
+  "validation_rows": 9,
+  "validation_questions": 3,
+  "validation_families": [
+    "family-cbd21ae74d7a7188",
+    "family-d5356be440a2bd08"
+  ],
+  "label_counts": {
+    "1": 24,
+    "0": 39
+  },
+  "negative_types": {
+    "hard_negative": 28,
+    "easy_negative": 11
+  },
+  "family_titles": {
+    "family-5051b78ed81fd246": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+    "family-c571e9f6cbbf53eb": "State Of Punjab And Ors. vs Gamdoor Singh",
+    "family-8d7e404719b57e7b": "M/S Deep Industries Ltd. vs Oil And Natural Gas Corporation Ltd.",
+    "family-3fb66a970bd0bedb": "Bhawarlal Bhandari vs Universal Heavy Mechanical Lifting ...",
+    "family-c61c9a2c08d2f9fe": "Parminder Singh vs New India Assurance Company Ltd.",
+    "family-24c10e53ca5af7af": "V.S. Palanichamy Chettiar Firm vs C. Alagappan & Another",
+    "family-4f8ab34353377c78": "The State Of Gujarat And Anr. vs M/S. Saw Pipes Ltd. (Known As Jindal Saw ...",
+    "family-c05fc5abaaa2c70a": "A.L.Kalara vs The Project & Equipment Corporation Of ...",
+    "family-76883bf2854a2208": "Bombay Stock Exchange vs Jaya I. Shah & Another",
+    "family-7924c3e82fdc2b42": "Gujarat Electricity Board vs Ahmedabad Electricity Co. Ltd. & Ors",
+    "family-cbd21ae74d7a7188": "Karnal Distillery Co. Ltd vs State Of Haryana And Ors",
+    "family-d5356be440a2bd08": "M.P. Oil Extraction And Anr. Etc vs State Of Madhya Pradesh And Ors"
+  },
+  "problems": []
+}
